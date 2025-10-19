@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dump Truck Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Dump Truck Simulation</h1>
+    <form id="simulationForm">
+        <label>Number of Trucks:</label>
+        <input type="number" name="numTrucks" required><br>
+        <label>Number of Loaders:</label>
+        <input type="number" name="numLoaders" required><br>
+        <label>Number of Scales:</label>
+        <input type="number" name="numScales" required><br>
+        <label>Stop Time (minutes):</label>
+        <input type="number" name="stopTime" required><br>
+        <label>Initial State (LQ,L,WQ,W):</label>
+        <input type="text" name="initialState" placeholder="3,2,0,1" required><br>
+        <label>Loader Queue (e.g., [4,5,6]):</label>
+        <input type="text" name="loaderQueue" placeholder="[4,5,6]" required><br>
+        <label>Scale Queue (e.g., []):</label>
+        <input type="text" name="scaleQueue" placeholder="[]" required><br>
+        <label>Loader (e.g., [2,3]):</label>
+        <input type="text" name="loader" placeholder="[2,3]" required><br>
+        <label>Scale (e.g., [1]):</label>
+        <input type="text" name="scale" placeholder="[1]" required><br>
+        <label>Travel (e.g., []):</label>
+        <input type="text" name="travel" placeholder="[]" required><br>
+        <button type="submit">Run Simulation</button>
+    </form>
+    <div id="output">
+        <h2>Time Table</h2>
+        <div id="timeTable"></div>
+        <h2>Simulation Table</h2>
+        <div id="simulationTable"></div>
+        <h2>Utilization</h2>
+        <div id="utilization"></div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
