@@ -25,7 +25,6 @@ document.getElementById('simulationForm').addEventListener('submit', function(e)
     })
     .then(data => {
         console.log('Received response:', data);
-        // Render Time Table
         const timeTable = document.getElementById('timeTable');
         timeTable.innerHTML = `
             <table>
@@ -51,7 +50,6 @@ document.getElementById('simulationForm').addEventListener('submit', function(e)
                 `).join('')}
             </table>
         `;
-        // Render Simulation Table
         const simulationTable = document.getElementById('simulationTable');
         simulationTable.innerHTML = `
             <table>
@@ -83,7 +81,6 @@ document.getElementById('simulationForm').addEventListener('submit', function(e)
                 `).join('')}
             </table>
         `;
-        // Render Utilization
         const utilization = document.getElementById('utilization');
         utilization.innerHTML = `
             <p><strong>Total Simulation Time:</strong> ${data.utilization.totalTime} minutes</p>

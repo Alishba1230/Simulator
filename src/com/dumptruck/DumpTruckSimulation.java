@@ -8,12 +8,12 @@ import java.util.*;
 public class DumpTruckSimulation {
     private int numTrucks, numLoaders, numScales;
     private int stopTime;
-    private int[] initialState; // [LQ, L, WQ, W]
+    private int[] initialState;
     private List<Integer> loaderQueue, scaleQueue, loader, scale, travel;
-    private List<int[]> fel; // [eventType, time, truckId] (0=ALQ, 1=EL, 2=EW)
+    private List<int[]> fel;
     private int bl, bs;
     private List<JSONObject> simulationTable;
-    private List<int[]> timeTable; // [truckId, loadDigit, loadTime, weighDigit, weighTime, travelDigit, travelTime]
+    private List<int[]> timeTable;
     private Random rand;
 
     public DumpTruckSimulation(int numTrucks, int numLoaders, int numScales, int stopTime,
@@ -46,7 +46,7 @@ public class DumpTruckSimulation {
         return times[times.length - 1];
     }
 
-    private int getTruckTime(int truckId, int type) { // type: 2=loadTime, 4=weighTime, 6=travelTime
+    private int getTruckTime(int truckId, int type) {
         for (int[] row : timeTable) {
             if (row[0] == truckId) {
                 return row[type];
@@ -67,11 +67,11 @@ public class DumpTruckSimulation {
         }
         for (int truck : loader) {
             int loadTime = getTruckTime(truck, 2);
-            fel.add(new int[]{1, loadTime, truck}); // EL event
+            fel.add(new int[]{1, loadTime, truck});
         }
         for (int truck : scale) {
             int weighTime = getTruckTime(truck, 4);
-            fel.add(new int[]{2, weighTime, truck}); // EW event
+            fel.add(new int[]{2, weighTime, truck});
         }
         fel.sort((a, b) -> a[1] == b[1] ? a[0] - b[0] : a[1] - b[1]);
 
@@ -93,7 +93,7 @@ public class DumpTruckSimulation {
             int truckId = event[2];
             updateBusyTimes(prevTime, currentTime);
 
-            if (event[0] == 1) { // EL
+            if (event[0] == 1) {
                 loader.remove((Integer) truckId);
                 initialState[1]--;
                 scaleQueue.add(truckId);
@@ -106,7 +106,7 @@ public class DumpTruckSimulation {
                     int loadTime = getTruckTime(nextTruck, 2);
                     fel.add(new int[]{1, currentTime + loadTime, nextTruck});
                 }
-            } else if (event[0] == 2) { // EW
+            } else if (event[0] == 2) {
                 scale.remove((Integer) truckId);
                 initialState[3]--;
                 travel.add(truckId);
@@ -120,7 +120,7 @@ public class DumpTruckSimulation {
                     int weighTime = getTruckTime(nextTruck, 4);
                     fel.add(new int[]{2, currentTime + weighTime, nextTruck});
                 }
-            } else { // ALQ
+            } else {
                 travel.remove((Integer) truckId);
                 loaderQueue.add(truckId);
                 initialState[0]++;
@@ -138,7 +138,7 @@ public class DumpTruckSimulation {
             prevTime = currentTime;
         }
 
-        // Create JSON output
+
         JSONObject output = new JSONObject();
         JSONArray timeTableJson = new JSONArray();
         for (int[] row : timeTable) {
@@ -194,3 +194,4 @@ public class DumpTruckSimulation {
         simulationTable.add(row);
     }
 }
+
